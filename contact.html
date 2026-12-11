@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Shaheen Memory</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #0d131d;
+      --border: #243044;
+      --text: #f3f6fa;
+      --muted: #9aa7bd;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --link: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+    .links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    .links a:hover, .links a.active { color: var(--text); }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 10px; }
+    h2 { font-size: 1.2rem; margin-bottom: 10px; }
+    p { color: #d6dfed; margin-bottom: 14px; }
+    .email-box {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--link);
+      font-weight: 600;
+      margin-bottom: 14px;
+      word-break: break-all;
+      text-decoration: none;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    button, .btn {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .note { font-size: 0.88rem; color: #86efac; min-height: 20px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="logo" href="about.html">Shaheen Memory</a>
+      <nav class="links">
+        <a href="about.html">About Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a class="active" href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card">
+        <h1>Contact Us</h1>
+        <p>
+          Have feedback, a bug report, or a privacy question about <strong>Shaheen Memory</strong>? Reach out directly via email:
+        </p>
+
+        <a class="email-box" href="mailto:shaheenempirecontact@gmail.com?subject=Shaheen%20Memory%20Support">
+          shaheenempirecontact@gmail.com
+        </a>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:shaheenempirecontact@gmail.com?subject=Shaheen%20Memory%20Support">
+            Open Mail App
+          </a>
+          <a
+            class="btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=shaheenempirecontact@gmail.com&su=Shaheen%20Memory%20Support"
+          >
+            Open Gmail Web
+          </a>
+          <button type="button" id="copyBtn">Copy Email</button>
+        </div>
+        <div class="note" id="copyNote"></div>
+      </section>
+
+      <section class="card">
+        <h2>Compose Message for Gmail</h2>
+        <form id="contactForm">
+          <div class="field">
+            <label for="senderName">Your Name</label>
+            <input id="senderName" type="text" required placeholder="Enter your name" />
+          </div>
+          <div class="field">
+            <label for="topic">Subject Category</label>
+            <select id="topic">
+              <option value="Feedback & Suggestions">Feedback &amp; Suggestions</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Privacy Question">Privacy Question</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" required placeholder="Write your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Prepare &amp; Open in Gmail
+          </button>
+          <div class="note" id="formNote"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const EMAIL = "shaheenempirecontact@gmail.com";
+    const copyBtn = document.getElementById("copyBtn");
+    const copyNote = document.getElementById("copyNote");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        copyNote.textContent = "Copied " + EMAIL;
+      } catch (_) {
+        copyNote.textContent = "Email: " + EMAIL;
+      }
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const topic = document.getElementById("topic").value;
+      const msg = document.getElementById("message").value.trim();
+      const subject = encodeURIComponent(`[Shaheen Memory] ${topic} - ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nCategory: ${topic}\n\n${msg}`);
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${subject}&body=${body}`;
+      document.getElementById("formNote").textContent = "Opening Gmail compose...";
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
